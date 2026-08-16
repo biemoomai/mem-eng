@@ -807,6 +807,10 @@ export const VocabProvider = ({ children }) => {
             .single();
 
           if (deckError || !userDeckRecord?.id) {
+            if (deckError?.code === '23505') {
+              console.log("Word already exists in user deck, skipping insert.");
+              return { success: true, card: newCard, message: 'Word is already in your deck.' };
+            }
             throw deckError || new Error('Could not save word to deck');
           }
           remoteDeckId = userDeckRecord.id;
