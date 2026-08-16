@@ -14,6 +14,24 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     let isMounted = true;
 
+    // Check for Google Login Identity Collision Error
+    const hash = window.location.hash;
+    if (hash && hash.includes('error=')) {
+      const params = new URLSearchParams(hash.substring(1));
+      const errorDesc = params.get('error_description') || '';
+      
+      if (errorDesc.toLowerCase().includes('saving new user') || errorDesc.toLowerCase().includes('already exists') || errorDesc.toLowerCase().includes('identity')) {
+        setTimeout(() => {
+          if (window.confirm(`บัญชี Google นี้ถูกเชื่อมไว้กับบัญชีอื่นแล้ว!\n\nคุณต้องการละทิ้งความคืบหน้าปัจจุบัน (Guest) แล้วเข้าสู่ระบบด้วยบัญชีเดิมหรือไม่?`)) {
+             supabase.auth.signOut().then(() => {
+                supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } });
+             });
+          }
+        }, 500);
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    }
+
     const initAuth = async () => {
       try {
         // 1. Initialize LIFF
@@ -243,6 +261,14 @@ export const AuthProvider = ({ children }) => {
 
   const signInWithGoogle = async () => {
     localStorage.removeItem('memeng_logged_out');
+    
+    // In LINE LIFF, Google blocks webviews. Open in external browser.
+    if (isLiffMode && liff.isInClient()) {
+      alert("เพื่อใช้ Google Login ระบบจะพาคุณไปเปิดบราวเซอร์ภายนอก (เช่น Safari/Chrome) นะครับ");
+      liff.openWindow({ url: window.location.href, external: true });
+      return { error: new Error('Redirecting to external browser') };
+    }
+
     const options = { redirectTo: window.location.origin };
     if (isAnonymous) {
       return supabase.auth.linkIdentity({ provider: 'google', options });
