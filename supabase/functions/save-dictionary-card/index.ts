@@ -20,7 +20,7 @@ Deno.serve(async (req) => {
 
   const { word, pos, richData, cefrLevel } = await req.json();
   const normalizedWord = typeof word === 'string' ? word.trim().toLowerCase() : '';
-  if (!/^[a-z][a-z0-9 -'.!?]{0,127}$/i.test(normalizedWord) || !richData) {
+  if (!normalizedWord || normalizedWord.length > 255 || !richData) {
     return new Response(JSON.stringify({ error: 'Invalid card data' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
   }
   if (JSON.stringify(richData).length > 65536) {
