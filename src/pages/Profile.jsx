@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Volume2, BookOpen, Trash2, User, Menu, X, Search, Calendar, Filter, Trophy, ChevronDown, TrendingUp, Eye, ArrowUpZA, ArrowDownAZ, Plus, Loader2, MessageSquare, Sparkles } from 'lucide-react';
+import { Volume2, BookOpen, Trash2, User, Menu, X, Search, Calendar, Filter, Trophy, ChevronDown, TrendingUp, Eye, ArrowUpZA, ArrowDownAZ, Plus, Loader2, MessageSquare, Sparkles, Plane } from 'lucide-react';
 import { useVocab } from '../context/VocabContext';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -601,6 +601,13 @@ const Profile = () => {
                       color: '#a78bfa' 
                     },
                     { 
+                      id: 'Cabin Crew Aviation', 
+                      label: 'Aviation English', 
+                      desc: 'Essential for Flight Attendants', 
+                      icon: Plane,
+                      color: '#0ea5e9' 
+                    },
+                    { 
                       id: 'Daily Phrases', 
                       label: 'Daily Phrases', 
                       desc: 'Common phrases for everyday use', 
@@ -1064,6 +1071,7 @@ const Profile = () => {
                   'Oxford 5000': '#3b82f6',
                   'TOEIC Essential': '#ef4444',
                   'IELTS Academic': '#a78bfa',
+                  'Cabin Crew Aviation': '#0ea5e9',
                   'Daily Phrases': '#34d399'
                 };
                 const activeColor = colors[activeCurriculum] || '#cbd5e1';
