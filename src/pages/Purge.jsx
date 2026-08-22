@@ -2287,7 +2287,7 @@ const Purge = () => {
       const q = statusSearchQuery.toLowerCase();
       list = list.filter(w => 
         (w.word && w.word.toLowerCase().includes(q)) || 
-        (w.meaning && w.meaning.toLowerCase().includes(q))
+        (w.meaning && (typeof w.meaning === 'string' ? w.meaning.toLowerCase().includes(q) : JSON.stringify(w.meaning).toLowerCase().includes(q)))
       );
     }
     return list;
